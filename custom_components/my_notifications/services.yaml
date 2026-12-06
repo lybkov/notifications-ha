@@ -1,0 +1,44 @@
+send_notification:
+  name: Send notification
+  description: Send a notification to My.
+  fields:
+    title:
+      name: Title
+      description: Notification title.
+      required: true
+      example: "Уборка завершена"
+      selector:
+        text:
+    message:
+      name: Message
+      description: Notification body text.
+      required: true
+      example: "Робот-пылесос завершил уборку"
+      selector:
+        text:
+          multiline: true
+    level:
+      name: Level
+      description: Notification severity level.
+      required: false
+      default: info
+      selector:
+        select:
+          options:
+            - info
+            - success
+            - warning
+            - error
+            - critical
+    url:
+      name: URL
+      description: Optional URL attached to the notification.
+      required: false
+      selector:
+        text:
+    id:
+      name: Notification ID
+      description: Optional idempotency identifier.
+      required: false
+      selector:
+        text:

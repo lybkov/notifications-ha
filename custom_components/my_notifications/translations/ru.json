@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "My Notifications",
+        "description": "Введите полный HTTPS URL API приёма уведомлений My и токен источника.",
+        "data": {
+          "api_url": "URL API",
+          "api_token": "API-токен",
+          "enabled": "Включить отправку уведомлений"
+        },
+        "data_description": {
+          "api_url": "Пример: https://my.lybkov.ru/api/v1/notifications",
+          "api_token": "Токен внешнего источника уведомлений из My"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не удалось подключиться к API My.",
+      "invalid_auth": "Неверный или отключённый API-токен.",
+      "invalid_url": "Введите корректный URL с https://.",
+      "token_required": "При изменении URL API необходимо указать новый API-токен.",
+      "already_configured": "Этот адрес My Notifications уже настроен.",
+      "rate_limited": "Превышен лимит запросов. Повторите позже.",
+      "unknown": "Произошла непредвиденная ошибка."
+    },
+    "abort": {
+      "already_configured": "Этот адрес My Notifications уже настроен."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "settings": "Настройки уведомлений",
+          "test_notification": "Отправить тестовое уведомление"
+        }
+      },
+      "settings": {
+        "title": "Настройки My Notifications",
+        "description": "Если устройства и объекты не выбраны, отслеживаются все объекты. Оставьте поле API-токена пустым, чтобы сохранить текущий токен.",
+        "data": {
+          "api_url": "URL API",
+          "api_token": "API-токен",
+          "enabled": "Включить отправку уведомлений",
+          "enabled_types": "Типы уведомлений",
+          "tracked_devices": "Отслеживаемые устройства",
+          "tracked_entities": "Отслеживаемые объекты и датчики",
+          "battery_threshold": "Порог низкого заряда батареи (%)",
+          "unavailable_delay": "Порог недоступности устройства (минут)"
+        }
+      },
+      "confirm_credentials": {
+        "title": "В очереди остались уведомления",
+        "description": "В очереди ожидают отправки {count} уведомлений. Подтвердите отправку на новый URL/токен или очистите очередь.",
+        "data": {
+          "send_pending": "Отправить накопленные уведомления на новый адрес"
+        }
+      },
+      "test_notification": {
+        "title": "Тестовое уведомление",
+        "description": "Отправить тестовое уведомление для проверки доставки в My."
+      }
+    },
+    "error": {
+      "cannot_connect": "Не удалось подключиться к API My.",
+      "invalid_auth": "Неверный или отключённый API-токен.",
+      "invalid_url": "Введите корректный URL с https://.",
+      "token_required": "При изменении URL API необходимо указать новый API-токен.",
+      "already_configured": "Этот адрес My Notifications уже настроен.",
+      "rate_limited": "Превышен лимит запросов. Повторите позже.",
+      "unknown": "Произошла непредвиденная ошибка."
+    },
+    "abort": {
+      "test_sent": "Тестовое уведомление успешно отправлено.",
+      "already_configured": "Этот адрес My Notifications уже настроен."
+    }
+  },
+  "entity": {
+    "button": {
+      "test_notification": {
+        "name": "Тест уведомления"
+      }
+    }
+  },
+  "exceptions": {
+    "test_invalid_auth": {
+      "message": "Неверный или отключённый API-токен."
+    },
+    "test_rate_limited": {
+      "message": "Превышен лимит запросов. Повторите позже."
+    },
+    "test_validation_error": {
+      "message": "API My отклонил формат уведомления."
+    },
+    "test_cannot_connect": {
+      "message": "Не удалось подключиться к API My."
+    },
+    "test_unknown": {
+      "message": "Непредвиденная ошибка при отправке тестового уведомления."
+    }
+  },
+  "selector": {
+    "notification_types": {
+      "options": {
+        "ha_started": "Запуск Home Assistant",
+        "automation_error": "Ошибка автоматизации",
+        "device_unavailable": "Устройство недоступно",
+        "device_available": "Устройство снова доступно",
+        "low_battery": "Низкий заряд батареи",
+        "update_available": "Доступно обновление",
+        "backup_success": "Успешное резервное копирование",
+        "backup_error": "Ошибка резервного копирования",
+        "water_leak": "Обнаружена протечка",
+        "smoke_detected": "Обнаружен дым",
+        "gas_detected": "Обнаружен газ",
+        "alarm_triggered": "Сработала сигнализация"
+      }
+    }
+  },
+  "services": {
+    "send_notification": {
+      "name": "Отправить уведомление",
+      "description": "Отправить уведомление в My.",
+      "fields": {
+        "title": {
+          "name": "Заголовок",
+          "description": "Заголовок уведомления."
+        },
+        "message": {
+          "name": "Сообщение",
+          "description": "Текст уведомления."
+        },
+        "level": {
+          "name": "Уровень важности",
+          "description": "Уровень важности уведомления."
+        },
+        "url": {
+          "name": "Ссылка",
+          "description": "Необязательная ссылка для уведомления."
+        },
+        "id": {
+          "name": "ID уведомления",
+          "description": "Необязательный идентификатор идемпотентности."
+        }
+      }
+    }
+  }
+}

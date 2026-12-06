@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "My Notifications",
+        "description": "Enter the full HTTPS My notifications API URL and source token.",
+        "data": {
+          "api_url": "API URL",
+          "api_token": "API Token",
+          "enabled": "Enable notifications"
+        },
+        "data_description": {
+          "api_url": "Example: https://my.lybkov.ru/api/v1/notifications",
+          "api_token": "External notification source token from My"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the My API.",
+      "invalid_auth": "Invalid or disabled API token.",
+      "invalid_url": "Enter a valid https:// URL.",
+      "token_required": "Enter a new API token when changing the API URL.",
+      "already_configured": "This My Notifications endpoint is already configured.",
+      "rate_limited": "Rate limit exceeded. Try again shortly.",
+      "unknown": "Unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This My Notifications endpoint is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "settings": "Configure settings",
+          "test_notification": "Send test notification"
+        }
+      },
+      "settings": {
+        "title": "My Notifications Settings",
+        "description": "Leave devices and entities empty to monitor all entities. Leave API Token empty to keep the current token.",
+        "data": {
+          "api_url": "API URL",
+          "api_token": "API Token",
+          "enabled": "Enable notifications",
+          "enabled_types": "Notification types",
+          "tracked_devices": "Tracked devices",
+          "tracked_entities": "Tracked entities",
+          "battery_threshold": "Low battery threshold (%)",
+          "unavailable_delay": "Unavailable threshold (minutes)"
+        }
+      },
+      "confirm_credentials": {
+        "title": "Pending notifications in queue",
+        "description": "There are {count} pending notifications in the queue. Choose whether to send them to the new API URL/token or discard them.",
+        "data": {
+          "send_pending": "Send pending notifications to the new endpoint"
+        }
+      },
+      "test_notification": {
+        "title": "Send test notification",
+        "description": "Send a test notification to verify delivery to My."
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the My API.",
+      "invalid_auth": "Invalid or disabled API token.",
+      "invalid_url": "Enter a valid https:// URL.",
+      "token_required": "Enter a new API token when changing the API URL.",
+      "already_configured": "This My Notifications endpoint is already configured.",
+      "rate_limited": "Rate limit exceeded. Try again shortly.",
+      "unknown": "Unexpected error occurred."
+    },
+    "abort": {
+      "test_sent": "Test notification sent successfully.",
+      "already_configured": "This My Notifications endpoint is already configured."
+    }
+  },
+  "entity": {
+    "button": {
+      "test_notification": {
+        "name": "Test notification"
+      }
+    }
+  },
+  "exceptions": {
+    "test_invalid_auth": {
+      "message": "Invalid or disabled API token."
+    },
+    "test_rate_limited": {
+      "message": "Rate limit exceeded. Try again shortly."
+    },
+    "test_validation_error": {
+      "message": "My API rejected the notification payload."
+    },
+    "test_cannot_connect": {
+      "message": "Failed to connect to the My API."
+    },
+    "test_unknown": {
+      "message": "Unexpected error while sending test notification."
+    }
+  },
+  "selector": {
+    "notification_types": {
+      "options": {
+        "ha_started": "Home Assistant started",
+        "automation_error": "Automation error",
+        "device_unavailable": "Device unavailable",
+        "device_available": "Device available again",
+        "low_battery": "Low battery",
+        "update_available": "Update available",
+        "backup_success": "Backup succeeded",
+        "backup_error": "Backup failed",
+        "water_leak": "Water leak detected",
+        "smoke_detected": "Smoke detected",
+        "gas_detected": "Gas detected",
+        "alarm_triggered": "Alarm triggered"
+      }
+    }
+  },
+  "services": {
+    "send_notification": {
+      "name": "Send notification",
+      "description": "Send a notification to My.",
+      "fields": {
+        "title": {
+          "name": "Title",
+          "description": "Notification title."
+        },
+        "message": {
+          "name": "Message",
+          "description": "Notification body text."
+        },
+        "level": {
+          "name": "Level",
+          "description": "Notification severity level."
+        },
+        "url": {
+          "name": "URL",
+          "description": "Optional link attached to the notification."
+        },
+        "id": {
+          "name": "Notification ID",
+          "description": "Optional idempotency identifier."
+        }
+      }
+    }
+  }
+}
